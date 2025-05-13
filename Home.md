@@ -1,7 +1,8 @@
 ## General
 Welcome to the Skull and Bones Data, or short SnB Data, wiki!
 
-Here you can find overviews and examples on how to access the different datasets available via Javascript or Typescript, to get started with your own Skull and Bones project.\
+Here you can find overviews and examples on how to access the different datasets available via Javascript or Typescript, to get started with your own Skull and Bones project.
+
 All examples are available in the [Datasets](https://github.com/SkullAndBonesTools/SkullAndBonesData/wiki/Datasets) section of the wiki.
 
 ## Feedback or Questions
