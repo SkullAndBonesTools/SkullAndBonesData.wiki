@@ -5,19 +5,13 @@
 
 
 ## Cosmetics
-
-
-## Events
-
-
-## Cosmetics / Items
-Getting the `aBloodyPromise` sails emblem and printing all its properties. The same example could be used for an item like `divineThunder` by using the `Items` object.
+Getting the **A Bloody Promise** sails emblem and printing all its properties in javascript.
 
 ```javascript
-import { Cosmetics, Items } from '@skullandbonestools/snbdata';
-import { Cosmetic } from '@skullandbonestools/snbdata/dist/daos/cosmetics'; //TS type
+import { Cosmetics } from '@skullandbonestools/snbdata';
+import { Cosmetic } from '@skullandbonestools/snbdata/dist/daos/cosmetics'; // TS type
 
-const aBloodyPromise = Cosmetics.aBloodyPromise; // Works the same for items e.g. Items.heydensGuard
+const aBloodyPromise = Cosmetics.aBloodyPromise;
 Object.entries(aBloodyPromise).forEach(([key, value]) => {
   if(!value) return;
   console.log(`${key}: ${value}`);
@@ -30,6 +24,33 @@ dateAdded: 2024-03-16
 lastUpdated: 2024-03-30
 set: ashenCorsair
 obtainable: premiumEdition
+```
+
+## Events
+
+
+## Items
+Getting the **Heydens Guard** armor and printing all its properties in typescript.
+
+```typescript
+import { Items } from "@skullandbonestools/snbdata";
+import { Item } from "@skullandbonestools/snbdata/dist/daos/items";
+
+const heydensGuard:Item = Items["heydensGuard"]; // Can also be accessed like this instead of Items.heydensGuard
+// List all damage mitigations
+Object.entries(heydensGuard.damageMitigation).forEach(([key, value]) => {
+    if(!value) return;
+    console.log(`Mitigation - ${key}: ${value}`);
+});
+
+// Values can also be accessed directly
+console.log("Armor: %s", heydensGuard.armor);
+
+// Output
+Mitigation - flooding: 0.1
+Mitigation - fire: 0.4
+Mitigation - electric: 0.1
+Armor:  1150
 ```
 
 ## Materials
