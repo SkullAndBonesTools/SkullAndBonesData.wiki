@@ -70,6 +70,29 @@ const dragonsRegatta = Events.dragonsRegatta; // Type Contract could be added al
 }
 ```
 
+## Factions
+Getting informations about the **Chorus Fleet** faction in typescript.
+```typescript
+import { Factions } from "@skullandbonestools/snbdata";
+
+const chorusFleetFaction = Factions.chorusFleet;
+
+// Object
+{
+  id: 'chorusFleet',
+  firstAppearingSeason: Season {
+    index: 2,
+    id: 'chorusOfHavoc',
+    startDate: 2024-05-28T00:00:00.000Z,
+    endDate: 2024-08-21T00:00:00.000Z,
+    color: '#35BEF2'
+  },
+  event: undefined,
+  dateAdded: 2025-05-23T00:00:00.000Z,
+  lastUpdated: 2025-05-23T00:00:00.000Z
+}
+```
+
 ## Items
 Getting the **Heydens Guard** armor and printing all its properties in typescript.
 
@@ -156,6 +179,58 @@ const currentSeason = Object.values(Seasons) // Type Season could be added alter
   "endDate": "2025-07-14T00:00:00.000Z",
   "color": "#f06e1d"
 }
+```
+
+## Regions & Territories
+Getting the **East Indies** region and its corresponding territories in typescript.
+```typescript
+import { Regions, Territories } from "@skullandbonestools/snbdata";
+
+const region = Regions.eastIndies;
+const eastIndiesTerritories = Object.values(Territories)
+  .filter(territory => territory.region === region)
+  .map(territory => territory.id);
+
+// Region
+{
+  id: 'eastIndies',
+  factions: [
+    Faction {
+      id: 'dutchMerchantCompany',
+      firstAppearingSeason: [Season],
+      event: undefined,
+      dateAdded: 2025-05-23T00:00:00.000Z,
+      lastUpdated: 2025-05-23T00:00:00.000Z
+    },
+    Faction {
+      id: 'dominionOfRempah',
+      firstAppearingSeason: [Season],
+      event: undefined,
+      dateAdded: 2025-05-23T00:00:00.000Z,
+      lastUpdated: 2025-05-23T00:00:00.000Z
+    }
+  ],
+  dateAdded: 2025-09-24T00:00:00.000Z,
+  lastUpdated: 2025-09-24T00:00:00.000Z
+}
+
+// Territories
+[
+  'panyarJungle',      'deltaOfSain',
+  'patamyarMountains', 'sunyOutskirts',
+  'berukSea',          'chichomneahJungle',
+  'deltaOfMe',         'kaongkangCoast',
+  'gulfOfNakh',        'harimauPeninsula',
+  'fortHarimau',       'telokPenjarah',
+  'straitOfHarimau',   'pemburuIslands',
+  'zamrud',            'easternGateSea',
+  'nilamSea',          'logamHighlands',
+  'musonStrait',       'hutanRainforest',
+  'hutanHighlands',    'trisulaSea',
+  'nagaSea',           'cendonoStrait',
+  'trisulaCoast',      'nagaCoast',
+  'spiceIslands',      'ringOfFire'
+]
 ```
 
 ## Sets
